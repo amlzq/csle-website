@@ -1,7 +1,7 @@
 export default {
     meta: {
       homeTitle: "CSLE — 中文表達式檢查與轉換",
-      homeDesc: "檢查程式碼中的中文字串字面值，在大陸、台灣、香港的習慣用語之間快速轉換。",
+      homeDesc: "檢查程式碼中字串字面值和文件註解的中文內容，在大陸、台灣、香港的習慣用語之間快速轉換。",
       docsTitle: "使用文件 — CSLE",
       docsDesc: "CSLE 兩個產品的安裝、設定與操作說明。",
     },
@@ -14,13 +14,12 @@ export default {
       language: "語言",
     },
     hero: {
-      eyebrow: "開源 · 免費 · 雙編輯器支援",
-      title1: "讓中文表達，",
-      title2: "跨地區一致",
-      desc: "檢查程式碼中的中文字串字面值，在大陸、台灣、香港的習慣用語之間快速轉換。",
+      title1: "跨地區開發者，",
+      title2: "中文一致性表達",
+      desc: "檢查程式碼中字串字面值和文件註解的中文內容，在大陸、台灣、香港的習慣用語之間快速轉換。",
       ctaDocs: "閱讀文件",
       ctaVscode: "安裝 VS Code 擴充功能",
-      note: "Apache 2.0 開源授權 · 無追蹤 · 無廣告",
+      note: "Apache 2.0 開源授權 · 小核心 · 無追蹤",
       demoTitle: "即時轉換範例",
       demo: {
         source: "源詞",
@@ -39,7 +38,7 @@ export default {
       vscode: {
         name: "Chinese Expression Diagnostic",
         kind: "VS Code 擴充功能",
-        desc: "在 VS Code 中診斷中文字串字面值，支援快速修正與全工作區批次處理。",
+        desc: "在 VS Code 中診斷字串字面值和文件註解，支援快速修正與全工作區批次處理。",
         point1: "命令面板批次診斷",
         point2: "團隊共用自訂詞典",
         point3: "支援 Dart、JavaScript、TypeScript、HTML、CSS、JSON、PHP、Python",
