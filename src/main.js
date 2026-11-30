@@ -227,19 +227,21 @@ function initDemo() {
   if (!sourcePicker || !targetPicker || !before || !after) return;
 
   const params = new URLSearchParams(window.location.search);
-  const readGlyph = (name, fallback) => {
-    const value = params.get(name);
+  const readGlyph = (name, legacyName, fallback) => {
+    const value = params.get(name) || params.get(legacyName);
     return value && DEMO_GLYPHS[value] ? value : fallback;
   };
   const updateUrl = (source, target) => {
     const url = new URL(window.location.href);
+    url.searchParams.delete("source");
+    url.searchParams.delete("target");
     url.searchParams.set("s", source);
     url.searchParams.set("t", target);
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
-  sourcePicker.dataset.currentValue = readGlyph("s", sourcePicker.dataset.currentValue || "cn");
-  targetPicker.dataset.currentValue = readGlyph("t", targetPicker.dataset.currentValue || "hk");
+  sourcePicker.dataset.currentValue = readGlyph("s", "source", sourcePicker.dataset.currentValue || "cn");
+  targetPicker.dataset.currentValue = readGlyph("t", "target", targetPicker.dataset.currentValue || "hk");
 
   const renderDemo = () => {
     const source = sourcePicker.dataset.currentValue || "cn";
