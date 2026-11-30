@@ -233,13 +233,13 @@ function initDemo() {
   };
   const updateUrl = (source, target) => {
     const url = new URL(window.location.href);
-    url.searchParams.set("source", source);
-    url.searchParams.set("target", target);
+    url.searchParams.set("s", source);
+    url.searchParams.set("t", target);
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
-  sourcePicker.dataset.currentValue = readGlyph("source", sourcePicker.dataset.currentValue || "cn");
-  targetPicker.dataset.currentValue = readGlyph("target", targetPicker.dataset.currentValue || "hk");
+  sourcePicker.dataset.currentValue = readGlyph("s", sourcePicker.dataset.currentValue || "cn");
+  targetPicker.dataset.currentValue = readGlyph("t", targetPicker.dataset.currentValue || "hk");
 
   const renderDemo = () => {
     const source = sourcePicker.dataset.currentValue || "cn";

@@ -1,7 +1,7 @@
 export default {
     meta: {
       homeTitle: "CSLE — Chinese expression inspection & conversion",
-      homeDesc: "Find Chinese characters in string literals and convert between Mainland China, Taiwan and Hong Kong usage.",
+      homeDesc: "Find Chinese content in string literals and documentation comments, and convert between Mainland China, Taiwan and Hong Kong usage.",
       docsTitle: "Documentation — CSLE",
       docsDesc: "Installation, configuration and usage guides for both CSLE products.",
     },
@@ -14,13 +14,12 @@ export default {
       language: "Language",
     },
     hero: {
-      eyebrow: "Open source · Free · Two editors",
-      title1: "Chinese that reads right,",
-      title2: "wherever you ship",
-      desc: "Find Chinese characters in string literals and quickly convert between Mainland China, Taiwan and Hong Kong usage.",
+      title1: "For developers across regions,",
+      title2: "consistent Chinese expressions",
+      desc: "Find Chinese content in string literals and documentation comments, and quickly convert between Mainland China, Taiwan and Hong Kong usage.",
       ctaDocs: "Read the docs",
       ctaVscode: "Install for VS Code",
-      note: "Apache 2.0 licensed · No tracking · No ads",
+      note: "Apache 2.0 licensed · Small core · No tracking",
       demoTitle: "Live conversion example",
       demo: {
         source: "Source",
@@ -39,7 +38,7 @@ export default {
       vscode: {
         name: "Chinese Expression Diagnostic",
         kind: "VS Code extension",
-        desc: "Diagnose Chinese string literals in VS Code with quick fixes and workspace-wide batch processing.",
+        desc: "Diagnose string literals and documentation comments in VS Code with quick fixes and workspace-wide batch processing.",
         point1: "Batch diagnosis from the Command Palette",
         point2: "Team-shareable custom dictionaries",
         point3: "Supports CSS, Dart, HTML, JavaScript, JSON, PHP, Python, TypeScript",
@@ -118,13 +117,13 @@ export default {
       button: "Read the docs",
     },
     footer: {
-      tagline: "Tools for Chinese expression inspection and conversion",
       install: "Install",
       vscode: "VS Code extension",
       intellij: "IntelliJ plugin",
       vscodeSource: "VS Code source",
       intellijSource: "IntelliJ source",
       resources: "Resources",
+      docs: "Documentation",
       theme: "Theme",
       issues: "Issues",
       license: "Open source under Apache License 2.0",
