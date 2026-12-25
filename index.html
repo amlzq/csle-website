@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="meta.homeTitle">CSLE — 中文表达式检查与转换</title>
-    <meta name="description" data-i18n-attr="content:meta.homeDesc" content="检查代码中字符串字面量和文档注释的中文内容，在大陆、台湾、香港的习惯用语之间快速转换。" />
+    <meta name="description" data-i18n-attr="content:meta.homeDesc" content="在 VS Code 和 JetBrains IDE 中检查字符串和文档注释，快速转换中国大陆、台湾和香港的中文用语。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <script>
       try {
@@ -40,11 +40,11 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <h1>
-              <span data-i18n="hero.title1">跨地区开发者，</span>
-              <span class="accent-text" data-i18n="hero.title2">中文一致性表达</span>
+              <span data-i18n="hero.title1">检查代码中的中文，</span>
+              <span class="accent-text" data-i18n="hero.title2">转换为不同地区的习惯用语</span>
             </h1>
-            <p class="hero-desc" data-i18n="hero.desc">检查代码中字符串字面量和文档注释的中文内容，在大陆、台湾、香港的习惯用语之间快速转换。</p>
-            <p class="hero-note" data-i18n="hero.note">Apache 2.0 开源许可 · 小核心 · 无追踪</p>
+            <p class="hero-desc" data-i18n="hero.desc">在 VS Code 和 JetBrains IDE 中检查字符串和文档注释，快速转换中国大陆、台湾和香港的中文用语。</p>
+            <p class="hero-note" data-i18n="hero.note">Apache 2.0 开源许可 · 无追踪</p>
           </div>
 
           <div class="hero-demo">
@@ -55,7 +55,7 @@
               </div>
               <div class="demo-pickers">
                 <div class="dropdown" data-dropdown data-demo-source data-current-value="cn">
-                  <button type="button" class="dropdown-toggle" data-dropdown-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-source-menu" data-i18n-attr="aria-label:hero.demo.source" aria-label="源词">
+                  <button type="button" class="dropdown-toggle" data-dropdown-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-source-menu" data-i18n-attr="aria-label:hero.demo.source" aria-label="原文地区">
                     <span data-dropdown-current data-i18n="hero.demo.glyphs.cn">简体中文</span>
                   </button>
                   <div class="dropdown-menu" id="demo-source-menu" role="listbox" data-dropdown-menu data-i18n-attr="aria-label:hero.demo.source" aria-label="源词">
@@ -67,7 +67,7 @@
                 </div>
                 <span class="demo-picker-arrow" aria-hidden="true">→</span>
                 <div class="dropdown" data-dropdown data-demo-target data-current-value="hk">
-                  <button type="button" class="dropdown-toggle" data-dropdown-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-target-menu" data-i18n-attr="aria-label:hero.demo.target" aria-label="目标词">
+                  <button type="button" class="dropdown-toggle" data-dropdown-toggle aria-haspopup="listbox" aria-expanded="false" aria-controls="demo-target-menu" data-i18n-attr="aria-label:hero.demo.target" aria-label="目标地区">
                     <span data-dropdown-current data-i18n="hero.demo.glyphs.hk">中文（香港）</span>
                   </button>
                   <div class="dropdown-menu" id="demo-target-menu" role="listbox" data-dropdown-menu data-i18n-attr="aria-label:hero.demo.target" aria-label="目标词">
@@ -88,7 +88,7 @@
               <div class="demo-code demo-code--after">
                 <pre><code data-demo-after>const message = '程式異常，請檢查網絡';</code></pre>
               </div>
-              <p class="demo-caption" data-i18n="hero.demoCaption">悬停提示 → 快速修复</p>
+              <p class="demo-caption" data-i18n="hero.demoCaption">切换上方的地区选项，比较同一句话在不同地区的用法。</p>
             </div>
           </div>
         </div>
@@ -97,8 +97,8 @@
       <section class="section" id="products">
         <div class="container">
           <div class="section-head">
-            <h2 data-i18n="products.title">为你的编辑器而选</h2>
-            <p data-i18n="products.subtitle">相同的核心能力，分别面向 VS Code 与 JetBrains IDE。</p>
+            <h2 data-i18n="products.title">选择你的编辑器</h2>
+            <p data-i18n="products.subtitle">根据使用的编辑器安装对应的扩展或插件。</p>
           </div>
           <div class="product-grid">
             <article class="product-card">
@@ -109,14 +109,15 @@
                   <p class="product-kind" data-i18n="products.vscode.kind">VS Code 扩展</p>
                 </div>
               </div>
-              <p class="product-desc" data-i18n="products.vscode.desc">在 VS Code 中诊断字符串字面量和文档注释，支持快速修复与全工作区批量处理。</p>
-              <ul class="check-list">
-                <li data-i18n="products.vscode.point1">命令面板批量诊断</li>
-                <li data-i18n="products.vscode.point2">团队共享自定义词典</li>
-                <li data-i18n="products.vscode.point3">支持 CSS、Dart、HTML、JavaScript、JSON、PHP、Python、TypeScript</li>
+              <ul class="product-features">
+                <li data-i18n="products.vscode.workspace">从命令面板检查整个工作区</li>
+                <li data-i18n="products.vscode.folder">右键点击文件夹，单独检查其中的文件</li>
+                <li data-i18n="products.vscode.sharing">通过项目仓库与团队共享自定义词典</li>
               </ul>
+              <p class="product-languages" data-i18n="products.vscode.languages">支持 CSS、Dart、HTML、JavaScript、JSON、PHP、Python、TypeScript</p>
               <div class="product-actions">
                 <a class="btn btn-primary btn-sm" href="https://marketplace.visualstudio.com/items?itemName=amlzq.csle-diagnostic" target="_blank" rel="noopener" data-i18n="products.install">前往市场安装</a>
+                <a class="btn btn-secondary btn-sm" href="./docs/?p=vse" data-i18n="products.docs">使用文档</a>
               </div>
             </article>
 
@@ -125,17 +126,18 @@
                 <img class="product-logo" src="https://www.jetbrains.com/icon.svg?r=1234" alt="" width="44" height="44" />
                 <div>
                   <h3 data-i18n="products.jetbrains.name">Chinese Expression Inspection</h3>
-                  <p class="product-kind" data-i18n="products.jetbrains.kind">JetBrains插件</p>
+                  <p class="product-kind" data-i18n="products.jetbrains.kind">JetBrains 插件</p>
                 </div>
               </div>
-              <p class="product-desc" data-i18n="products.jetbrains.desc">在 JetBrains IDE 中边写边检查，提供快速修复、项目级扫描与设置共享。</p>
-              <ul class="check-list">
-                <li data-i18n="products.jetbrains.point1">编辑器内实时高亮</li>
-                <li data-i18n="products.jetbrains.point2">按项目或全局共享设置</li>
-                <li data-i18n="products.jetbrains.point3">支持 CSS、Dart、HTML、Java、JavaScript、JSON、Kotlin、PHP、Python、TypeScript、XML</li>
+              <ul class="product-features">
+                <li data-i18n="products.jetbrains.inspection">在 IDE 原生代码检查中查看中文用语问题</li>
+                <li data-i18n="products.jetbrains.settings">为单个项目配置规则，或在多个项目间共用</li>
+                <li data-i18n="products.jetbrains.batch">在工具窗口勾选结果，批量应用修复</li>
               </ul>
+              <p class="product-languages" data-i18n="products.jetbrains.languages">支持 CSS、Dart、HTML、Java、JavaScript、JSON、Kotlin、PHP、Python、TypeScript、XML</p>
               <div class="product-actions">
                 <a class="btn btn-primary btn-sm" href="https://plugins.jetbrains.com/plugin/26834-chinese-expression-inspection" target="_blank" rel="noopener" data-i18n="products.install">前往市场安装</a>
+                <a class="btn btn-secondary btn-sm" href="./docs/?p=jbp" data-i18n="products.docs">使用文档</a>
               </div>
             </article>
           </div>
@@ -145,14 +147,37 @@
       <section class="section section--muted" id="features">
         <div class="container">
           <div class="section-head">
-            <h2 data-i18n="features.title">检查与转换，一步到位</h2>
-            <p data-i18n="features.subtitle">边写边检查、自定义词典、全项目扫描，覆盖从单行代码到整个项目的处理。</p>
+            <h2 data-i18n="features.title">核心功能</h2>
           </div>
           <div class="feature-grid">
-            <article class="feature-card"><span class="feature-icon">01</span><h3 data-i18n="features.f1.title">边写边检查</h3><p data-i18n="features.f1.desc">字符串字面量中的中文会被高亮标记，悬停即可查看问题说明。</p></article>
-            <article class="feature-card"><span class="feature-icon">02</span><h3 data-i18n="features.f2.title">习惯用语转换</h3><p data-i18n="features.f2.desc">支持大陆、台湾、香港习惯用语的检查与转换，默认跟随 IDE 的显示语言。</p></article>
-            <article class="feature-card"><span class="feature-icon">03</span><h3 data-i18n="features.f4.title">自定义词典</h3><p data-i18n="features.f4.desc">用 OpenCC 格式词条覆盖内置转换，可放入仓库供团队共享。</p></article>
-            <article class="feature-card"><span class="feature-icon">04</span><h3 data-i18n="features.f5.title">全项目扫描</h3><p data-i18n="features.f5.desc">一次扫描整个项目，按文件查看结果，勾选后批量接受，撤销一步还原。</p></article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l6 6v4M14 2v6h6M8 8h2"/><circle cx="14.5" cy="15.5" r="4"/><path d="m17.5 18.5 3.5 3.5"/>
+              </svg>
+              <h3 data-i18n="features.f1.title">边写边检查</h3>
+              <p data-i18n="features.f1.desc">自动标记字符串中的中文，也可开启文档注释检查。</p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 5h12M8 2v3m4 0C11 10 8 14 3 17m2-9c1 2.5 3 5 6 7m1 7 5-12 5 12m-8-4h6"/>
+              </svg>
+              <h3 data-i18n="features.f2.title">地区用语转换</h3>
+              <p data-i18n="features.f2.desc">选择原文和目标地区，通过快速修复转换中文用语。</p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/>
+              </svg>
+              <h3 data-i18n="features.f3.title">自定义词典</h3>
+              <p data-i18n="features.f3.desc">添加自定义词条，覆盖默认转换规则，统一团队用语。</p>
+            </article>
+            <article class="feature-card">
+              <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="m8 13 3 3 5-5"/>
+              </svg>
+              <h3 data-i18n="features.f4.title">检查所有文件</h3>
+              <p data-i18n="features.f4.desc">一次检查整个项目，集中查看和处理结果。也可以在每次打开项目时自动检查。</p>
+            </article>
           </div>
         </div>
       </section>
@@ -174,7 +199,6 @@
         </div>
         <div class="footer-col">
           <h3 data-i18n="footer.resources">资源</h3>
-          <a href="./docs/" data-i18n="footer.docs">使用文档</a>
           <a href="https://github.com/amlzq/csle-diagnostic" target="_blank" rel="noopener" data-i18n="footer.vscodeSource">VS Code 源码</a>
           <a href="https://github.com/amlzq/CsleInspection" target="_blank" rel="noopener" data-i18n="footer.jetbrainsSource">JetBrains 源码</a>
         </div>
