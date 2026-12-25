@@ -16,28 +16,7 @@ function demoPhrase(glyph) {
   return `${words.program}${words.error}，${words.please}${words.check}${words.network}`;
 }
 
-function detectLocale() {
-  const fromUrl = new URLSearchParams(window.location.search).get("lang");
-  if (LOCALES.some((item) => item.code === fromUrl)) return fromUrl;
-
-  const pathLocale = LOCALES.find(({ code }) => window.location.pathname.startsWith("/" + code.toLowerCase() + "/"));
-  if (pathLocale) return pathLocale.code;
-
-  const saved = window.localStorage.getItem(LANG_KEY);
-  if (LOCALES.some((item) => item.code === saved)) return saved;
-
-  const candidates = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
-  for (const candidate of candidates) {
-    const browser = candidate.toLowerCase();
-    if (browser.startsWith("zh-hk") || browser.startsWith("zh-mo")) return "zh-HK";
-    if (browser.startsWith("zh-tw") || browser.startsWith("zh-hant")) return "zh-TW";
-    if (browser.startsWith("zh")) return "zh-CN";
-    if (browser.startsWith("en")) return "en";
-  }
-  return "en";
-}
-
-let currentLocale = detectLocale();
+let currentLocale = document.documentElement.dataset.locale || document.documentElement.lang;
 
 function translateValue(locale, key) {
   const value = getMessage(locale, key);
@@ -244,16 +223,12 @@ function setLocale(locale) {
 }
 
 function initLanguageSwitcher() {
-  const target = localizedUrl(currentLocale);
-  if (target && (document.documentElement.lang !== currentLocale || new URLSearchParams(location.search).has("lang"))) {
-    window.location.replace(target);
-    return;
-  }
   const picker = document.querySelector("[data-lang-picker]");
   if (picker) {
     picker.addEventListener(DROPDOWN_CHANGE, (event) => setLocale(event.detail.value));
   }
   applyI18n(currentLocale);
+  document.documentElement.style.visibility = "";
 }
 
 function initNavToggle() {

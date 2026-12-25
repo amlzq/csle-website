@@ -1,10 +1,22 @@
-import { generateSite } from './seo.js';
+import { generateSite, localeInit } from './seo.js';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: './',
-  plugins: [{ name: 'csle-static-pages', writeBundle({ dir }) { generateSite(dir); } }],
+  plugins: [
+    {
+      name: 'csle-dev-locale',
+      apply: 'serve',
+      transformIndexHtml() {
+        return [{ tag: 'script', children: localeInit, injectTo: 'head-prepend' }];
+      },
+    },
+    {
+      name: 'csle-static-pages',
+      writeBundle({ dir }) { generateSite(dir); },
+    },
+  ],
   build: {
     rollupOptions: {
       input: {

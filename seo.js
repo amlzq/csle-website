@@ -4,6 +4,8 @@ import { parse, parseFragment, serialize } from "parse5";
 import { LOCALES, getMessage } from "./src/i18n/index.js";
 
 const origin = "https://" + readFileSync("public/CNAME", "utf8").trim();
+export const localeInit = readFileSync("src/locale-init.js", "utf8")
+  .replace("__LOCALE_CODES__", JSON.stringify(LOCALES.map(({ code }) => code)));
 const variants = [...LOCALES, { code: "x-default" }];
 const prefix = code => code === "x-default" ? "" : code.toLowerCase() + "/";
 
@@ -51,13 +53,22 @@ function render(source, page, code) {
   }
   visit(doc);
   const head = doc.childNodes.find(n => n.tagName === "html").childNodes.find(n => n.tagName === "head");
-  const add = (tagName, attributes, childNodes = []) => head.childNodes.push(...text("\n    "), {
-    tagName, nodeName: tagName, namespaceURI: head.namespaceURI, childNodes,
-    attrs: Object.entries(attributes).map(([name, value]) => ({ name, value })),
-  });
+  const add = (tagName, attributes, childNodes = []) => {
+    const element = {
+      tagName, nodeName: tagName, namespaceURI: head.namespaceURI, childNodes,
+      attrs: Object.entries(attributes).map(([name, value]) => ({ name, value })),
+    };
+    for (const child of childNodes) child.parentNode = element;
+    head.childNodes.push(...text("\n    "), element);
+  };
+  // Resolve the locale before stylesheets can block the inline script.
+  const rest = head.childNodes.splice(head.childNodes.findIndex(n => n.tagName === "title"));
   add("link", { rel: "canonical", href: url(code) });
   for (const { code: lang } of variants)
     add("link", { rel: "alternate", hreflang: lang, href: url(lang) });
+
+  add("script", {}, text(localeInit));
+  head.childNodes.push(...rest);
 
   const key = page ? "meta.docs" : "meta.home";
   const social = {
