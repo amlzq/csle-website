@@ -468,6 +468,24 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
 
 .doc-figure { margin: 20px 0; }
 .doc-figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+/* The 3104 × 1974 screenshots include a window shadow around a 2880 × 1750 editor. */
+.doc-figure .vscode-shot {
+  display: block;
+  position: relative;
+  aspect-ratio: 2880 / 1750;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.vscode-shot img {
+  position: absolute;
+  width: calc(100% * 3104 / 2880);
+  max-width: none;
+  left: calc(-100% * 112 / 2880);
+  top: calc(-100% * 76 / 1750);
+  border: 0;
+  border-radius: 0;
+}
 .doc-figure figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; text-align: center; }
 
 .callout { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: 12px; padding: 14px 16px; color: var(--warning-text); font-size: 14px; }
