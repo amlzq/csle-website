@@ -148,12 +148,47 @@ function initTheme() {
   }
 }
 
+function addSearchCopyButton(element, locale) {
+  const term = element.dataset.copyTerm;
+  const text = element.textContent;
+  const start = text.indexOf(term);
+  if (start < 0) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "search-copy";
+  button.innerHTML = `<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></g>
+    <path class="check" d="m4 12 5 5L20 6"/>
+  </svg>`;
+  function setCopied(copied) {
+    button.classList.toggle("copied", copied);
+    button.title = translateValue(locale, copied ? "common.copied" : "common.copy");
+    button.setAttribute("aria-label", `${button.title} ${term}`);
+  }
+  setCopied(false);
+  let timer;
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(term);
+      setCopied(true);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  });
+  const end = start + term.length;
+  element.replaceChildren(text.slice(0, end), button, text.slice(end));
+}
+
 function applyI18n(locale) {
   document.documentElement.lang = locale;
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = translateValue(locale, element.dataset.i18n);
     if (value !== undefined) element.textContent = value;
+    if (element.dataset.copyTerm) addSearchCopyButton(element, locale);
   });
 
   document.querySelectorAll("[data-i18n-html]").forEach((element) => {

@@ -135,7 +135,7 @@ export default {
         nav: "安装",
         title: "安装",
         vscode1: "打开扩展视图（Windows / Linux 按 Ctrl+Shift+X，macOS 按 ⇧⌘X）。",
-        vscode2: "搜索 amlzq.csle-diagnostic，选择 Chinese Expression Diagnostic 并安装。",
+        vscode2: "搜索 Chinese Expression Diagnostic，选择 amlzq.csle-diagnostic 并安装。",
         vscode3: "要求 VS Code 1.75.0 或更高版本。",
         vscodeLink: "在 Visual Studio Marketplace 打开 ↗",
         jetbrains1: "打开 IDE 的 Settings / Preferences → Plugins → Marketplace。",

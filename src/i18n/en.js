@@ -135,7 +135,7 @@ export default {
         nav: "Installation",
         title: "Installation",
         vscode1: "Open Extensions with Ctrl+Shift+X on Windows or Linux, or ⇧⌘X on macOS.",
-        vscode2: "Search for amlzq.csle-diagnostic and install Chinese Expression Diagnostic.",
+        vscode2: "Search for Chinese Expression Diagnostic, select amlzq.csle-diagnostic, and install it.",
         vscode3: "Requires VS Code 1.75.0 or newer.",
         vscodeLink: "Open on Visual Studio Marketplace ↗",
         jetbrains1: "Open Settings / Preferences → Plugins → Marketplace in your IDE.",
