@@ -64,7 +64,6 @@
               <a class="toc-link" href="#exclude" data-i18n="docs.exclude.nav">排除规则</a>
               <a class="toc-link" href="#dictionary" data-i18n="docs.dictionary.nav">自定义词典</a>
               <a class="toc-link" href="#checkall" data-i18n="docs.scan.nav">检查所有文件</a>
-              <a class="toc-link" href="#faq" data-i18n="docs.faq.nav">常见问题</a>
             </nav>
           </aside>
 
@@ -253,6 +252,7 @@
             <section class="doc-section" id="checkall">
               <h2 data-i18n="docs.scan.title">检查所有文件</h2>
               <p data-i18n="docs.scan.desc">可以手动检查项目中的所有文件，也可以在每次打开项目后自动检查一次。两种方式的结果都显示在同一个检查面板中。</p>
+              <aside class="callout"><span aria-hidden="true">!</span><p data-i18n="docs.scan.note">手动检查和自动检查都只列出建议，不会自动修改文件。只有你接受建议后，文件才会更改。</p></aside>
               <h3 data-i18n="docs.scan.manual">手动检查</h3>
               <div class="doc-panel" data-product="vscode">
                 <p data-i18n-html="docs.scan.vscode1">在命令面板运行 <code>Chinese Expression Diagnostic: Diagnostic All Files</code>。</p>
@@ -300,7 +300,7 @@
                 </figure>
               </div>
               <h3 id="auto" data-i18n="docs.auto.title">打开项目后自动检查</h3>
-              <p data-i18n="docs.auto.desc">自动检查默认关闭。开启后，每次打开项目只运行一次检查，接受建议后才会修改文件。</p>
+              <p data-i18n="docs.auto.desc">自动检查默认关闭。</p>
               <div class="doc-panel" data-product="vscode">
                 <p data-i18n-html="docs.auto.vscode">在设置中勾选 <code>Auto Diagnostic On Open</code>。下次打开受信任的工作区时，扩展会自动扫描。用 Workspace Exclude 排除目录，用 Max File Size 限制单个文件的大小（KB）。</p>
                 <figure class="doc-figure">
@@ -318,17 +318,6 @@
                   </a>
                   <figcaption id="ij-settings-auto-check-on-open" data-i18n="docs.auto.jetbrainsNotice">发现问题时，点击通知中的「查看」打开结果列表。工具窗口不会自动展开。</figcaption>
                 </figure>
-              </div>
-            </section>
-
-            <section class="doc-section" id="faq">
-              <h2 data-i18n="docs.faq.title">常见问题</h2>
-              <div class="doc-faq">
-                <details><summary data-i18n="faq.q1">两个产品有什么区别？</summary><p data-i18n="faq.a1">功能定位相同，分别面向 VS Code 与 JetBrains IDE；具体支持语言和操作路径略有差异。</p></details>
-                <details><summary data-i18n="faq.q2">会自动修改我的文件吗？</summary><p data-i18n="faq.a2">不会。快速修复由你主动触发；全项目扫描只生成结果列表，接受后才会修改，且可一次撤销。</p></details>
-                <details><summary data-i18n="faq.q3">自定义词典有数量限制吗？</summary><p data-i18n="faq.a3">JetBrains 插件最多 20,000 条；VS Code 扩展按目标字形分文件存放，可通过管理界面导入导出。</p></details>
-                <details><summary data-i18n="faq.q4">可以把词典放在仓库里共享吗？</summary><p data-i18n="faq.a4">可以。VS Code 设置 customDictionaryDirectory 指向仓库内目录；JetBrains 插件支持按项目或全局共享设置。</p></details>
-                <details><summary data-i18n="faq.q5">支持哪些中文地区？</summary><p data-i18n="faq.a5">简体中文、中文（台湾）、中文（香港）与繁体中文，检查和转换目标可分别设置。</p></details>
               </div>
             </section>
 
