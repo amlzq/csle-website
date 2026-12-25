@@ -19,7 +19,7 @@ export default {
       desc: "在 VS Code 和 JetBrains IDE 中检查字符串和文档注释，快速转换中国大陆、台湾和香港的中文用语。",
       ctaDocs: "阅读文档",
       ctaVscode: "安装 VS Code 扩展",
-      note: "Apache 2.0 开源许可 · 无追踪",
+      note: "Apache 2.0 开源许可 · 无需 AI · 无追踪",
       demoTitle: "实时转换示例",
       demo: {
         source: "原文地区",

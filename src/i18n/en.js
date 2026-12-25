@@ -19,7 +19,7 @@ export default {
       desc: "Check strings and documentation comments in VS Code and JetBrains IDEs. Convert wording between Mainland China, Taiwan and Hong Kong.",
       ctaDocs: "Read the docs",
       ctaVscode: "Install for VS Code",
-      note: "Apache 2.0 license · No tracking",
+      note: "Apache 2.0 licensed · No AI required · No tracking",
       demoTitle: "Live conversion example",
       demo: {
         source: "Source region",
