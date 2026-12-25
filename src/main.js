@@ -259,12 +259,30 @@ function initDemo() {
   renderDemo();
 }
 
+function initScreenshotFallbacks() {
+  const prefix = "https://raw.githubusercontent.com/amlzq/";
+  for (const img of document.querySelectorAll(`.doc-figure img[src^="${prefix}"]`)) {
+    const [repo, branch, ...path] = img.src.slice(prefix.length).split("/");
+    const fallback = `https://cdn.jsdelivr.net/gh/amlzq/${repo}@${branch}/${path.join("/")}`;
+    const useFallback = () => {
+      img.removeEventListener("error", useFallback);
+      const link = img.closest("a");
+      if (link?.href === img.src) link.href = fallback;
+      img.src = fallback;
+    };
+
+    img.addEventListener("error", useFallback);
+    // An eager request can fail before the module runs.
+    if (img.complete && !img.naturalWidth) useFallback();
+  }
+}
+
 function initProductSwitch() {
   const picker = document.querySelector("[data-product-picker]");
   if (!picker) return;
 
   const setProduct = (product) => {
-    if (product !== "intellij" && product !== "vscode") return;
+    if (product !== "jetbrains" && product !== "vscode") return;
     syncDropdownSelection(picker, product);
     document.querySelectorAll("[data-product]").forEach((element) => {
       element.hidden = element.dataset.product !== product;
@@ -272,19 +290,22 @@ function initProductSwitch() {
     window.sessionStorage.setItem(PRODUCT_KEY, product);
 
     const url = new URL(window.location.href);
-    url.searchParams.set("p", product);
+    url.searchParams.delete("product");
+    url.searchParams.set("p", product === "vscode" ? "vse" : "jbp");
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   };
 
   picker.addEventListener(DROPDOWN_CHANGE, (event) => setProduct(event.detail.value));
 
   const params = new URLSearchParams(window.location.search);
-  const fromUrl = params.get("p") || params.get("product");
-  const saved = window.sessionStorage.getItem(PRODUCT_KEY);
-  const initial = fromUrl === "intellij" || fromUrl === "vscode"
-    ? fromUrl
-    : saved === "intellij" ? "intellij" : "vscode";
-  setProduct(initial);
+  const normalizeProduct = (value) => {
+    if (value === "vse") return "vscode";
+    if (value === "jbp" || value === "intellij") return "jetbrains";
+    return value === "jetbrains" || value === "vscode" ? value : null;
+  };
+  const fromUrl = normalizeProduct(params.get("p") || params.get("product"));
+  const saved = normalizeProduct(window.sessionStorage.getItem(PRODUCT_KEY));
+  setProduct(fromUrl ?? saved ?? "vscode");
 }
 
 function initCopyButtons() {
@@ -353,6 +374,7 @@ initLanguageSwitcher();
 initNavToggle();
 initDropdowns();
 initDemo();
+initScreenshotFallbacks();
 initProductSwitch();
 initCopyButtons();
 initScrollSpy();
