@@ -20,6 +20,9 @@ function detectLocale() {
   const fromUrl = new URLSearchParams(window.location.search).get("lang");
   if (LOCALES.some((item) => item.code === fromUrl)) return fromUrl;
 
+  const pathLocale = LOCALES.find(({ code }) => window.location.pathname.startsWith("/" + code.toLowerCase() + "/"));
+  if (pathLocale) return pathLocale.code;
+
   const saved = window.localStorage.getItem(LANG_KEY);
   if (LOCALES.some((item) => item.code === saved)) return saved;
 
@@ -207,11 +210,27 @@ function applyI18n(locale) {
   syncDropdownSelection(document.querySelector("[data-lang-picker]"), locale);
 }
 
+function localizedUrl(locale) {
+  const link = document.querySelector(`link[hreflang="${locale}"]`);
+  if (!link) return null;
+  const url = new URL(window.location.href);
+  url.pathname = new URL(link.href).pathname;
+  url.searchParams.delete("lang");
+  return url;
+}
+
 function setLocale(locale) {
   if (!LOCALES.some((item) => item.code === locale)) return;
   currentLocale = locale;
   window.localStorage.setItem(LANG_KEY, locale);
 
+  const target = localizedUrl(locale);
+  if (target) {
+    window.location.assign(target);
+    return;
+  }
+
+  // The Vite dev server only serves the two source templates.
   const url = new URL(window.location.href);
   url.searchParams.set("lang", locale);
   window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
@@ -225,6 +244,11 @@ function setLocale(locale) {
 }
 
 function initLanguageSwitcher() {
+  const target = localizedUrl(currentLocale);
+  if (target && (document.documentElement.lang !== currentLocale || new URLSearchParams(location.search).has("lang"))) {
+    window.location.replace(target);
+    return;
+  }
   const picker = document.querySelector("[data-lang-picker]");
   if (picker) {
     picker.addEventListener(DROPDOWN_CHANGE, (event) => setLocale(event.detail.value));

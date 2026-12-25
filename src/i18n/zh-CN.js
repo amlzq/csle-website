@@ -1,9 +1,9 @@
 export default {
     meta: {
-      homeTitle: "CSLE — 中文表达式检查与转换",
-      homeDesc: "在 VS Code 和 JetBrains IDE 中检查字符串和文档注释，快速转换中国大陆、台湾和香港的中文用语。",
-      docsTitle: "使用文档 — CSLE",
-      docsDesc: "CSLE 两个产品的安装、配置与操作说明。",
+      homeTitle: "CSLE — VS Code 与 JetBrains 的中文表达式检查与转换",
+      homeDesc: "使用 VS Code 扩展 Chinese Expression Diagnostic 或 JetBrains 插件 Chinese Expression Inspection，检查代码中的中文，转换中国大陆、台湾和香港的用语。",
+      docsTitle: "CSLE 使用文档 | VS Code 扩展与 JetBrains 插件安装和配置",
+      docsDesc: "了解如何安装 Chinese Expression Diagnostic 和 Chinese Expression Inspection，选择地区用语、配置自定义词典并批量修复代码中的中文表达式。",
     },
     nav: {
       brandSub: "中文表达式工具",

@@ -1,9 +1,9 @@
 export default {
     meta: {
-      homeTitle: "CSLE — Chinese expression inspection & conversion",
-      homeDesc: "Check strings and documentation comments in VS Code and JetBrains IDEs. Convert wording between Mainland China, Taiwan and Hong Kong.",
-      docsTitle: "Documentation — CSLE",
-      docsDesc: "Installation, configuration and usage guides for both CSLE products.",
+      homeTitle: "CSLE — Chinese Wording Checks for VS Code and JetBrains IDEs",
+      homeDesc: "Use Chinese Expression Diagnostic for VS Code or Chinese Expression Inspection for JetBrains IDEs to check Chinese wording and convert terms across regions.",
+      docsTitle: "CSLE Installation and Configuration Guide | VS Code & JetBrains",
+      docsDesc: "Install Chinese Expression Diagnostic or Chinese Expression Inspection, choose regional terminology, configure custom dictionaries and apply quick fixes.",
     },
     nav: {
       brandSub: "Chinese expression tools",
