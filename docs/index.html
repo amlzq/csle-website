@@ -145,7 +145,7 @@
                   <a class="vscode-shot" href="https://raw.githubusercontent.com/amlzq/csle-diagnostic/main/screenshots/settings-check-doc-comment.png" target="_blank" rel="noopener">
                     <img src="https://raw.githubusercontent.com/amlzq/csle-diagnostic/main/screenshots/settings-check-doc-comment.png" width="3104" height="1974" alt="" loading="lazy" aria-labelledby="settings-check-doc-comment" />
                   </a>
-                  <figcaption id="settings-check-doc-comment" data-i18n="docs.regions.comments">默认只检查字符串。勾选 Check Doc Comment 后，还会检查 Dart、JavaScript、TypeScript、PHP 和 Python 的文档注释。</figcaption>
+                  <figcaption id="settings-check-doc-comment" data-i18n="docs.regions.comments">默认只检查字符串。勾选 Check Doc Comment 后，还会检查 Dart、JavaScript、TypeScript、PHP、Python 和 Vue 脚本的文档注释。</figcaption>
                 </figure>
               </div>
               <div class="doc-panel" data-product="jetbrains" hidden>
@@ -169,13 +169,16 @@
                   </a>
                   <figcaption id="settings-exclude-items" data-i18n="docs.exclude.example">只在 JavaScript 中跳过 console.log，在 TypeScript 中跳过 print。</figcaption>
                 </figure>
-                <p class="doc-note" data-i18n="docs.exclude.vscodeNote">也可以在 settings.json 中写入同样的规则。</p>
+                <p class="doc-note" data-i18n="docs.exclude.vscodeNote">在 settings.json 中，JSON、JSONC 和 YAML 可按键名或路径排除，Properties 使用完整键名，XML 使用元素名或属性名。Vue 会自动跳过插值和指令表达式。</p>
                 <div class="code-wrap">
                   <button type="button" class="copy-btn" data-copy data-i18n="common.copy">复制</button>
                   <pre><code>{
   "cslediagnostic.excludeNamesByLanguage": {
     "javascript": "console.log",
-    "typescript": "print"
+    "typescript": "print",
+    "yaml": "app.title",
+    "properties": "app.title",
+    "vue": "id, class"
   }
 }</code></pre>
                 </div>
