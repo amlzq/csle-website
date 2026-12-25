@@ -437,10 +437,10 @@ details[open] summary::after { content: "−"; }
 .doc-section {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: 18px; padding: 32px;
-  box-shadow: var(--shadow-sm); scroll-margin-top: 96px;
+  box-shadow: var(--shadow-sm);
 }
 .doc-section h2 { font-size: 25px; margin-bottom: 12px; }
-.doc-section h3 { font-size: 18px; margin: 24px 0 10px; scroll-margin-top: 96px; }
+.doc-section h3 { font-size: 18px; margin: 24px 0 10px; }
 .doc-section > p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
 .doc-section ol { padding-left: 22px; color: var(--muted); font-size: 15px; display: grid; gap: 8px; margin-bottom: 16px; }
 .doc-section li::marker { color: var(--accent); font-weight: 800; }

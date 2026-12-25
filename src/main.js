@@ -335,36 +335,44 @@ function initScrollSpy() {
     .filter(Boolean);
   if (!sections.length) return;
 
-  let queued = false;
+  const resolveLegacyAnchor = () => {
+    if (window.location.hash !== "#scan") return;
+    window.history.replaceState(window.history.state, "", "#checkall");
+    document.getElementById("checkall").scrollIntoView({ behavior: "instant" });
+  };
+  window.addEventListener("hashchange", resolveLegacyAnchor);
+  resolveLegacyAnchor();
+
+  let current;
   const update = () => {
-    queued = false;
-    const threshold = window.scrollY + 140;
-    let active = sections[0];
-    sections.forEach((section) => {
-      if (section.offsetTop <= threshold) active = section;
+    const root = document.documentElement;
+    const threshold = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 1;
+    const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+    const active = atBottom
+      ? sections.at(-1)
+      : sections.findLast((section) => section.getBoundingClientRect().top <= threshold) ?? sections[0];
+    if (active === current) return;
+    current = active;
+    links.forEach((link) => {
+      const selected = link.hash === `#${active.id}`;
+      link.classList.toggle("is-active", selected);
+      if (selected) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
     });
-    const activeId = `#${active.id}`;
-    links.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === activeId));
   };
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!queued) {
-        queued = true;
-        window.requestAnimationFrame(update);
-      }
-    },
-    { passive: true }
-  );
-
-  links.forEach((link) => link.addEventListener("click", () => {
-    const target = document.querySelector(link.getAttribute("href"));
-    if (target) {
-      const id = `#${target.id}`;
-      links.forEach((item) => item.classList.toggle("is-active", item.getAttribute("href") === id));
-    }
-  }));
+  let frame;
+  const scheduleUpdate = () => {
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      frame = null;
+      update();
+    });
+  };
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  const observer = new ResizeObserver(scheduleUpdate);
+  sections.forEach((section) => observer.observe(section));
 
   update();
 }
