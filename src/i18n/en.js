@@ -54,8 +54,8 @@ export default {
     },
     useCases: {
       title: "When to use CSLE",
-      market: "Build for Hong Kong",
-      marketDesc: "If you write code in Simplified Chinese for users in Hong Kong, type 请检查网络 and use a quick fix to change the message to 請檢查網絡.",
+      market: "Build apps for different Chinese-speaking markets",
+      marketDesc: "For example, a developer in mainland China building an app for Hong Kong can type 请检查网络 and use a quick fix to change the message to 請檢查網絡.",
       marketLink: "Try a quick fix",
       localization: "Localize one app for several regions",
       localizationDesc: "Choose the target region for each release. A software update labeled 软件更新 in mainland China becomes 軟件更新 in Hong Kong and 軟體更新 in Taiwan.",
