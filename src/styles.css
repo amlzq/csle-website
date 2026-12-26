@@ -174,8 +174,8 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
 .btn-secondary:hover { box-shadow: var(--shadow-md); }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 14px; }
 
-.text-link, .inline-link { color: var(--accent); font-weight: 700; font-size: 14px; }
-.text-link:hover, .inline-link:hover { text-decoration: underline; }
+.inline-link { color: var(--accent); font-weight: 700; font-size: 14px; }
+.inline-link:hover { text-decoration: underline; }
 .download-link { display: inline-block; margin-top: 8px; }
 .download-link::after { content: " ↓"; }
 
@@ -191,14 +191,6 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.01em; }
 }
 
 .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-.eyebrow, .section-kicker {
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
 
 .hero h1 { font-size: clamp(38px, 4.6vw, 60px); font-weight: 800; letter-spacing: -0.03em; }
 .hero h1 span { display: block; text-wrap: balance; }
