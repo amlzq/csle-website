@@ -71,13 +71,19 @@ function render(source, page, code) {
   head.childNodes.push(...rest);
 
   const key = page ? "meta.docs" : "meta.home";
+  const cover = locale === "en" ? "en" : locale === "zh-CN" ? "zh-cn" : "zh-hant";
   const social = {
     title: message(key + "Title"), description: message(key + "Desc"),
-    image: origin + "/images/vscode-quickfix.png",
-    "image:alt": "Chinese Expression Diagnostic — VS Code",
+    image: `${origin}/images/share-${cover}.png`,
+    "image:alt": {
+      "zh-cn": "CSLE 在 VS Code 和 JetBrains 中将“网络”转换为“網路”",
+      "zh-hant": "CSLE 在 VS Code 和 JetBrains 中將「網路」轉換為「网络」",
+      en: "CSLE converts 网络 to 網路 in VS Code and JetBrains IDEs",
+    }[cover],
   };
   for (const [name, content] of Object.entries({
-    ...social, type: "website", url: url(code), site_name: "CSLE", locale: locale === "en" ? "en_US" : locale.replace("-", "_"),
+    ...social, "image:width": "1200", "image:height": "630", "image:type": "image/png",
+    type: "website", url: url(code), site_name: "CSLE", locale: locale === "en" ? "en_US" : locale.replace("-", "_"),
   })) add("meta", { property: "og:" + name, content });
   for (const [name, content] of Object.entries({ ...social, card: "summary_large_image" }))
     add("meta", { name: "twitter:" + name, content });

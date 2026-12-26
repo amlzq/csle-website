@@ -155,6 +155,7 @@
                   </a>
                   <figcaption id="ij-settings-check-doc-comment" data-i18n="docs.regions.jetbrainsComments">Literal expression 默认检查字符串，包括 Python 文档字符串。勾选 Doc comments 可额外检查 Kotlin、Java、JavaScript、TypeScript、PHP 和 Dart 的文档注释。点击 Apply 保存。</figcaption>
                 </figure>
+                <p data-i18n="docs.regions.jetbrainsValues">从 1.0 版起，Literal expression 在 YAML 和 Properties 文件中 只检查值，保留键名和注释。</p>
               </div>
             </section>
 
@@ -185,6 +186,7 @@
               </div>
               <div class="doc-panel" data-product="jetbrains" hidden>
                 <p data-i18n-html="docs.exclude.jetbrains">在 Excluded items 下用 Target language 选择语言。输入要跳过的函数名、标签名或键名，按 Enter 添加。可一次粘贴多个用英文逗号分隔的名称。</p>
+                <p class="doc-note" data-i18n-html="docs.exclude.jetbrainsNote">选择 YAML 时，输入 <code>title</code> 可跳过各层级的同名键，输入 <code>app.title</code> 则只跳过 app 下的 title。选择 Properties 时，输入完整键名，例如 <code>app.title</code>。点击 Apply 保存。</p>
                 <figure class="doc-figure">
                   <a href="https://raw.githubusercontent.com/amlzq/CsleInspection/main/screenshots/settings-exclude-items.png" target="_blank" rel="noopener" aria-labelledby="ij-settings-exclude-items">
                     <img src="https://raw.githubusercontent.com/amlzq/CsleInspection/main/screenshots/settings-exclude-items.png" width="2880" height="1800" alt="" loading="lazy" />
@@ -312,7 +314,7 @@ CSLE	CSLE</code></pre>
                   <a href="https://raw.githubusercontent.com/amlzq/CsleInspection/main/screenshots/auto-check-panel.png" target="_blank" rel="noopener" aria-labelledby="ij-auto-check-panel">
                     <img src="https://raw.githubusercontent.com/amlzq/CsleInspection/main/screenshots/auto-check-panel.png" width="2880" height="1800" alt="" loading="lazy" />
                   </a>
-                  <figcaption id="ij-auto-check-panel" data-i18n="docs.scan.jetbrainsPanel">图中勾选了 5 条结果，右侧按钮显示 Accept All (5)。</figcaption>
+                  <figcaption id="ij-auto-check-panel" data-i18n="docs.scan.jetbrainsPanel">目录相对于项目根目录显示，项目外的文件只显示文件名。图中勾选了 5 条结果，右侧按钮显示 Accept All (5)。</figcaption>
                 </figure>
               </div>
               <h3 id="auto" data-i18n="docs.auto.title">打开项目后自动检查</h3>
