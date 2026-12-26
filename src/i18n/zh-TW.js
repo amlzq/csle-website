@@ -1,7 +1,7 @@
 export default {
     meta: {
-      homeTitle: "CSLE — VS Code 與 JetBrains 的中文表達式檢查與轉換",
-      homeDesc: "使用 VS Code 擴充功能 Chinese Expression Diagnostic 或 JetBrains 外掛程式 Chinese Expression Inspection，檢查程式碼中的中文，轉換中國大陸、台灣和香港的用語。",
+      homeTitle: "CSLE — 跨地區開發者的中文在地化工具 | VS Code 與 JetBrains",
+      homeDesc: "用 Chinese Expression Diagnostic（VS Code）和 Chinese Expression Inspection（JetBrains）做中文在地化，檢查程式碼中的用語，為中國大陸、香港和台灣市場開發應用程式。",
       docsTitle: "CSLE 使用文件 | VS Code 擴充功能與 JetBrains 外掛程式安裝和設定",
       docsDesc: "了解如何安裝 Chinese Expression Diagnostic 和 Chinese Expression Inspection，選擇地區用語、設定自訂詞典並批次修正程式碼中的中文表達式。",
     },
@@ -12,9 +12,9 @@ export default {
       language: "語言",
     },
     hero: {
-      title1: "檢查程式碼中的中文，",
-      title2: "轉換為不同地區的慣用語",
-      desc: "在 VS Code 和 JetBrains IDE 中檢查字串和文件註解，快速轉換中國大陸、台灣和香港的中文用語。",
+      title1: "用熟悉的中文開發，",
+      title2: "用在地的表達交付",
+      desc: "為跨地區開發者設計。在 VS Code 和 JetBrains IDE 中檢查字串常值和文件註解，快速轉換中國大陸、台灣和香港的中文用語。",
       note: "Apache 2.0 開源授權 · 無需 AI · 無追蹤",
       demoTitle: "即時轉換範例",
       demo: {
@@ -51,6 +51,18 @@ export default {
       },
       install: "前往市集安裝",
       docs: "使用文件",
+    },
+    useCases: {
+      title: "適用情境",
+      market: "為香港市場開發應用程式",
+      marketDesc: "在中國大陸為香港使用者開發應用程式時，可以先用簡體中文寫下「请检查网络」，再用快速修正將介面提示改為「請檢查網絡」。",
+      marketLink: "試用快速修正",
+      localization: "為同一款應用程式做中文在地化",
+      localizationDesc: "發佈不同地區的版本時，選擇對應的目標地區。例如「软件更新」在香港版寫作「軟件更新」，在台灣版寫作「軟體更新」。",
+      localizationLink: "設定目標地區",
+      team: "跨地區團隊統一術語",
+      teamDesc: "團隊成員對同一項功能有不同的稱呼？把約定的譯法寫進自訂詞典，隨專案共用，讓大家使用一致的產品術語。",
+      teamLink: "共用自訂詞典",
     },
     features: {
       title: "核心功能",

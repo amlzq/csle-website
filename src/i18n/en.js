@@ -1,7 +1,7 @@
 export default {
     meta: {
-      homeTitle: "CSLE — Chinese Wording Checks for VS Code and JetBrains IDEs",
-      homeDesc: "Use Chinese Expression Diagnostic for VS Code or Chinese Expression Inspection for JetBrains IDEs to check Chinese wording and convert terms across regions.",
+      homeTitle: "CSLE — Chinese Localization for VS Code and JetBrains IDEs",
+      homeDesc: "Chinese localization for mainland China, Hong Kong and Taiwan with Chinese Expression Diagnostic for VS Code and Chinese Expression Inspection for JetBrains IDEs.",
       docsTitle: "CSLE Installation and Configuration Guide | VS Code & JetBrains",
       docsDesc: "Install Chinese Expression Diagnostic or Chinese Expression Inspection, choose regional terminology, configure custom dictionaries and apply quick fixes.",
     },
@@ -12,9 +12,9 @@ export default {
       language: "Language",
     },
     hero: {
-      title1: "Check Chinese in code.",
-      title2: "Adapt it for each region.",
-      desc: "Check strings and documentation comments in VS Code and JetBrains IDEs. Convert wording between Mainland China, Taiwan and Hong Kong.",
+      title1: "Write in Chinese.",
+      title2: "Sound local.",
+      desc: "Build for mainland China, Hong Kong and Taiwan in VS Code and JetBrains IDEs. Check string literals and documentation comments for regional Chinese terminology as you code.",
       note: "Apache 2.0 licensed · No AI required · No tracking",
       demoTitle: "Live conversion example",
       demo: {
@@ -51,6 +51,18 @@ export default {
       },
       install: "Get from marketplace",
       docs: "Documentation",
+    },
+    useCases: {
+      title: "When to use CSLE",
+      market: "Build for Hong Kong",
+      marketDesc: "If you write code in Simplified Chinese for users in Hong Kong, type 请检查网络 and use a quick fix to change the message to 請檢查網絡.",
+      marketLink: "Try a quick fix",
+      localization: "Localize one app for several regions",
+      localizationDesc: "Choose the target region for each release. A software update labeled 软件更新 in mainland China becomes 軟件更新 in Hong Kong and 軟體更新 in Taiwan.",
+      localizationLink: "Choose a target region",
+      team: "Agree on product terminology",
+      teamDesc: "When teammates use different names for the same feature, add the agreed wording to a custom dictionary and share it with the project.",
+      teamLink: "Share a dictionary",
     },
     features: {
       title: "Core features",

@@ -5,16 +5,11 @@ const PRODUCT_KEY = "csle-doc-product";
 const THEME_KEY = "csle-theme";
 
 const DEMO_GLYPHS = {
-  cn: { program: "程序", error: "异常", please: "请", check: "检查", network: "网络" },
-  hk: { program: "程式", error: "異常", please: "請", check: "檢查", network: "網絡" },
-  tw: { program: "程式", error: "異常", please: "請", check: "檢查", network: "網路" },
-  t: { program: "程式", error: "異常", please: "請", check: "檢查", network: "網路" },
+  cn: "软件更新失败，请检查网络",
+  hk: "軟件更新失敗，請檢查網絡",
+  tw: "軟體更新失敗，請檢查網路",
+  t: "軟件更新失敗，請檢查網絡",
 };
-
-function demoPhrase(glyph) {
-  const words = DEMO_GLYPHS[glyph] || DEMO_GLYPHS.cn;
-  return `${words.program}${words.error}，${words.please}${words.check}${words.network}`;
-}
 
 let currentLocale = document.documentElement.dataset.locale || document.documentElement.lang;
 
@@ -263,7 +258,7 @@ function initDemo() {
   const params = new URLSearchParams(window.location.search);
   const readGlyph = (name, legacyName, fallback) => {
     const value = params.get(name) || params.get(legacyName);
-    return value && DEMO_GLYPHS[value] ? value : fallback;
+    return Object.hasOwn(DEMO_GLYPHS, value) ? value : fallback;
   };
   const updateUrl = (source, target) => {
     const url = new URL(window.location.href);
@@ -282,8 +277,8 @@ function initDemo() {
     const target = targetPicker.dataset.currentValue || "hk";
     syncDropdownSelection(sourcePicker, source);
     syncDropdownSelection(targetPicker, target);
-    before.innerHTML = `const message = '<span class="demo-warning">${demoPhrase(source)}</span>';`;
-    after.textContent = `const message = '${demoPhrase(target)}';`;
+    before.innerHTML = `const message = '<span class="demo-warning">${DEMO_GLYPHS[source]}</span>';`;
+    after.textContent = `const message = '${DEMO_GLYPHS[target]}';`;
     updateUrl(source, target);
   };
 
